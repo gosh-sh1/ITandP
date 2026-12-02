@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерфейс оператора РЛС</title>
+
+    <!-- Внешний способ подключения CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Внутренний способ подключения CSS -->
+    <style>
+        .demo-internal {
+            color: rgb(0, 128, 0);
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1 id="main-title">Интерфейс оператора РЛС</h1>
+        <p>Система радиолокационного мониторинга</p>
+
+        <nav class="main-nav">
+            <a href="#sectors">Секторы обзора</a>
+            <a href="#targets">Цели</a>
+            <a href="#interference">Помехи</a>
+            <a href="#events">Журнал событий</a>
+        </nav>
+    </header>
+
+    <main class="page-main">
+
+        <!-- Общая информация -->
+        <section class="panel">
+            <h2>Состояние системы</h2>
+
+            <p class="description">
+                Радиолокационная станция предназначена для обнаружения
+                объектов, определения их координат и наблюдения
+                за воздушной обстановкой.
+            </p>
+
+            <p class="status status-online">
+                Система работает в штатном режиме
+            </p>
+        </section>
+
+        <!-- Секторы обзора -->
+        <section id="sectors" class="panel">
+            <h2>Секторы обзора</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Сектор А</h3>
+                    <p>Азимут: 0–90°</p>
+                    <p>Обнаружено целей: 3</p>
+                    <p class="status status-online">Активен</p>
+                </article>
+
+                <article class="card">
+                    <h3>Сектор Б</h3>
+                    <p>Азимут: 90–180°</p>
+                    <p>Обнаружено целей: 2</p>
+                    <p class="status status-online">Активен</p>
+                </article>
+
+                <article class="card card-warning">
+                    <h3>Сектор В</h3>
+                    <p>Азимут: 180–270°</p>
+                    <p>Обнаружено целей: 1</p>
+                    <p class="status status-warning">Помехи</p>
+                </article>
+
+                <article class="card">
+                    <h3>Сектор Г</h3>
+                    <p>Азимут: 270–360°</p>
+                    <p>Обнаружено целей: 0</p>
+                    <p class="status status-online">Активен</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Обнаруженные цели -->
+        <section id="targets" class="panel">
+            <h2>Обнаруженные цели</h2>
+
+            <div class="search">
+                <label for="target-search">Номер цели:</label>
+
+                <input
+                    type="text"
+                    id="target-search"
+                    placeholder="Введите номер цели"
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Номер цели</th>
+                            <th>Азимут</th>
+                            <th>Дальность</th>
+                            <th>Высота</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>001</td>
+                            <td>35°</td>
+                            <td>12 км</td>
+                            <td>1500 м</td>
+                            <td class="status-online">Обнаружена</td>
+                        </tr>
+
+                        <tr>
+                            <td>002</td>
+                            <td>65°</td>
+                            <td>18 км</td>
+                            <td>2200 м</td>
+                            <td class="status-online">Обнаружена</td>
+                        </tr>
+
+                        <tr>
+                            <td>003</td>
+                            <td>80°</td>
+                            <td>15 км</td>
+                            <td>1800 м</td>
+                            <td class="status-online">Обнаружена</td>
+                        </tr>
+
+                        <tr>
+                            <td>004</td>
+                            <td>120°</td>
+                            <td>24 км</td>
+                            <td>3000 м</td>
+                            <td class="status-online">Обнаружена</td>
+                        </tr>
+
+                        <tr>
+                            <td>005</td>
+                            <td>165°</td>
+                            <td>20 км</td>
+                            <td>2700 м</td>
+                            <td class="status-online">Обнаружена</td>
+                        </tr>
+
+                        <tr>
+                            <td>006</td>
+                            <td>210°</td>
+                            <td>31 км</td>
+                            <td>4200 м</td>
+                            <td id="priority-target"
+                                class="status-warning">
+                                Требует проверки
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Помеховая обстановка -->
+        <section id="interference" class="panel">
+            <h2>Помеховая обстановка</h2>
+
+            <ul class="interference-list">
+                <li>Сектор А - низкий уровень помех</li>
+                <li>Сектор Б - низкий уровень помех</li>
+                <li class="warning-text">
+                    Сектор В - повышенный уровень помех
+                </li>
+                <li>Сектор Г - помехи отсутствуют</li>
+            </ul>
+        </section>
+
+        <!-- Журнал событий -->
+        <section id="events" class="panel">
+            <h2>Журнал событий</h2>
+
+            <ul class="event-list">
+                <li>10:00 - запуск системы мониторинга</li>
+                <li>10:05 - проверка состояния оборудования</li>
+                <li>10:10 - обнаружены новые цели</li>
+                <li class="warning-text">
+                    10:15 - зарегистрированы помехи в секторе В
+                </li>
+                <li>10:20 - обновлены координаты целей</li>
+            </ul>
+        </section>
+
+        <!-- Демонстрация внутреннего и встроенного CSS -->
+        <section class="panel">
+            <h2>Дополнительная информация</h2>
+
+            <p class="demo-internal"
+               style="text-decoration: underline;">
+                Система мониторинга активна.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        <p>Лабораторная работа № 4 | Вариант 14</p>
+        <p>Шальнев Георгий Сергеевич</p>
+        <p>ПИЖ-б-о-26-2(2)</p>
+        <p>&copy; 2026 Интерфейс оператора РЛС</p>
+    </footer>
+
+</body>
+
+</html>

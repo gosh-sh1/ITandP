@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РЛС - панель оператора</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="dashboard__sidebar">
+            <a class="dashboard__logo" href="#overview">РЛС / КОНТРОЛЬ</a>
+            <p class="dashboard__caption">Рабочее место оператора</p>
+            <nav class="nav" aria-label="Разделы панели">
+                <a class="nav__link nav__link--active" href="#overview">Обзор</a>
+                <a class="nav__link" href="#sectors">Секторы обзора</a>
+                <a class="nav__link" href="#targets">Обнаруженные цели</a>
+                <a class="nav__link" href="#interference">Помехи</a>
+                <a class="nav__link" href="#events">Журнал событий</a>
+            </nav>
+            <div class="sidebar-info"><span class="sidebar-info__dot"></span> Учебный режим</div>
+        </aside>
+        <main class="dashboard__main" id="overview">
+            <header class="topbar">
+                <div><p class="eyebrow">МОНИТОРИНГ / ОБЗОР</p><h1>Панель оператора РЛС</h1><p class="topbar__description">Обзор воздушной обстановки и состояния станции</p></div>
+                <div class="topbar__status"><span class="badge badge--ok">● Станция работает</span><span class="topbar__note">Учебные данные</span></div>
+            </header>
+            <section class="summary" aria-label="Основные показатели">
+                <article class="metric metric--wide"><span class="metric__label">Целей обнаружено</span><strong class="metric__value">12</strong><span class="metric__detail">3 на сопровождении</span></article>
+                <article class="metric"><span class="metric__label">Активные секторы</span><strong class="metric__value">4 / 4</strong><span class="metric__detail">Обзор выполняется</span></article>
+                <article class="metric"><span class="metric__label">Уровень помех</span><strong class="metric__value metric__value--warning">Умеренный</strong><span class="metric__detail">Сектор 03</span></article>
+            </section>
+            <div class="workspace">
+                <section class="panel sectors" id="sectors">
+                    <div class="section-heading"><div><p class="eyebrow">ЗОНА ОБЗОРА</p><h2>Секторы сканирования</h2></div><span class="badge badge--ok">● Активно</span></div>
+                    <div class="sector-list">
+                        <article class="sector"><div class="sector__heading"><h3>Сектор 01</h3><span class="badge badge--ok">Норма</span></div><p>Азимут 0°–90°</p><div class="sector__footer"><strong>4 цели</strong><span>Помехи низкие</span></div></article>
+                        <article class="sector"><div class="sector__heading"><h3>Сектор 02</h3><span class="badge badge--ok">Норма</span></div><p>Азимут 90°–180°</p><div class="sector__footer"><strong>3 цели</strong><span>Помехи низкие</span></div></article>
+                        <article class="sector sector--warning"><div class="sector__heading"><h3>Сектор 03</h3><span class="badge badge--warning">Внимание</span></div><p>Азимут 180°–270°</p><div class="sector__footer"><strong>2 цели</strong><span>Помехи умеренные</span></div></article>
+                        <article class="sector"><div class="sector__heading"><h3>Сектор 04</h3><span class="badge badge--ok">Норма</span></div><p>Азимут 270°–360°</p><div class="sector__footer"><strong>3 цели</strong><span>Помехи низкие</span></div></article>
+                    </div>
+                </section>
+                <section class="panel interference" id="interference"><p class="eyebrow">КАЧЕСТВО СИГНАЛА</p><h2>Помехи</h2><div class="interference__level">Умеренные</div><p>В секторе 03 обнаружено повышение уровня помех.</p><div class="interference__bar" aria-label="Уровень помех: 58 процентов"><span></span></div><div class="interference__footer"><span>Уровень сигнала</span><strong>58%</strong></div></section>
+            </div>
+            <div class="lower">
+                <section class="panel targets" id="targets"><div class="section-heading"><div><p class="eyebrow">СОПРОВОЖДЕНИЕ</p><h2>Обнаруженные цели</h2></div><span class="section-heading__note">3 объекта</span></div>
+                    <div class="target"><div class="target__identity"><strong>Цель 014</strong><span class="target__name" title="Воздушный объект с неопознанной классификацией в секторе обзора 01">Воздушный объект с неопознанной классификацией в секторе обзора 01</span></div><span class="target__distance">42 км</span><span class="badge badge--ok">Сопровождение</span></div>
+                    <div class="target"><div class="target__identity"><strong>Цель 027</strong><span class="target__name">Воздушный объект · сектор 02</span></div><span class="target__distance">76 км</span><span class="badge badge--ok">Сопровождение</span></div>
+                    <div class="target"><div class="target__identity"><strong>Цель 031</strong><span class="target__name">Воздушный объект · сектор 03</span></div><span class="target__distance">108 км</span><span class="badge badge--warning">Проверка</span></div>
+                </section>
+                <section class="panel events" id="events"><p class="eyebrow">ПОСЛЕДНИЕ СОБЫТИЯ</p><h2>Журнал</h2><div class="event"><time datetime="10:42">10:42</time><p>Повышен уровень помех в секторе 03</p></div><div class="event"><time datetime="10:38">10:38</time><p>Цель 027 взята на сопровождение</p></div><div class="event"><time datetime="10:30">10:30</time><p>Самодиагностика станции пройдена</p></div></section>
+            </div>
+            <section class="panel model-demo" aria-labelledby="model-title"><p class="eyebrow">ДЕМОНСТРАЦИЯ CSS</p><h2 id="model-title">Блочная модель и отступы</h2><div class="model-demo__examples"><div class="model-demo__example"><h3>Схлопывание margin</h3><div class="margin-collapse"><p>Нижний отступ 24 px</p><p>Верхний отступ 16 px</p></div><small>Между абзацами - 24 px, отступы схлопываются.</small></div><div class="model-demo__example"><h3>Без схлопывания</h3><div class="margin-prevent"><p>Нижний отступ 24 px</p><p>Верхний отступ 16 px</p></div><small>Flex-контейнер: отступы складываются, 40 px.</small></div><div class="model-demo__example"><h3>Расчёт ширины</h3><div class="box-example">content-box: 174 px</div><small>150 + 2 × 10 + 2 × 2 = 174 px.</small></div></div></section>
+        </main>
+    </div>
+</body>
+</html>

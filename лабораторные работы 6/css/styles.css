@@ -1,0 +1,392 @@
+/* ===== Переменные ===== */
+:root {
+    --gap: 12px;
+    --padding: 16px;
+    --radius: 8px;
+    --sidebar-width: 200px;
+    --aside-width: 260px;
+    --card-min-width: 160px;
+    --color-bg: #101820;
+    --color-surface: #1b2935;
+    --color-card: #233746;
+    --color-border: #40596a;
+    --color-text: #e8f1f2;
+    --color-muted: #abc1cb;
+    --color-ok: #80e6a1;
+    --color-warning: #ffd27a;
+    --color-accent: #58bddd;
+}
+
+/* ===== Общие настройки ===== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+a {
+    color: inherit;
+}
+
+/* ===== Каркас панели: именованные линии и области ===== */
+.dash {
+    display: grid;
+    grid-template-columns:
+        [page-start] var(--sidebar-width)
+        [content-start] minmax(0, 1fr)
+        [side-start] minmax(0, var(--aside-width))
+        [page-end];
+    grid-template-rows: auto auto minmax(200px, auto) auto auto auto;
+    grid-template-areas:
+        "header  header   header"
+        "sidebar overview overview"
+        "sidebar content  interference"
+        "sidebar targets  telemetry"
+        "sidebar log      controls"
+        "footer  footer   footer";
+    gap: var(--gap);
+    min-height: 100vh;
+    padding: var(--gap);
+}
+
+.dash__header {
+    grid-area: header;
+}
+
+.dash__sidebar {
+    grid-area: sidebar;
+}
+
+.dash__overview {
+    grid-area: overview;
+}
+
+.dash__content {
+    grid-area: content;
+}
+
+.dash__targets {
+    grid-area: targets;
+}
+
+.dash__interference {
+    grid-area: interference;
+}
+
+.dash__telemetry {
+    grid-area: telemetry;
+}
+
+.dash__log {
+    grid-area: log;
+}
+
+.dash__controls {
+    grid-area: controls;
+}
+
+.dash__footer {
+    grid-area: footer;
+}
+
+/* ===== Общие блоки панели ===== */
+.dash__header,
+.dash__sidebar,
+.dash__footer,
+.panel {
+    min-width: 0;
+    padding: var(--padding);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.dash__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+}
+
+.dash__title {
+    margin-bottom: 4px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.dash__description,
+.section-heading__text {
+    margin-bottom: 0;
+    color: var(--color-muted);
+}
+
+.dash__subtitle {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.dash__footer {
+    text-align: center;
+    color: var(--color-muted);
+}
+
+/* ===== Навигация: Flexbox ===== */
+.dash-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dash-nav__link {
+    padding: 8px;
+    border-radius: var(--radius);
+    text-decoration: none;
+}
+
+.dash-nav__link:hover,
+.dash-nav__link:focus-visible {
+    color: var(--color-accent);
+    background: var(--color-card);
+}
+
+/* ===== Общие показатели: адаптивная сетка ===== */
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min-width)), 1fr));
+    gap: var(--gap);
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--padding);
+    border-radius: var(--radius);
+    background: var(--color-card);
+}
+
+.metric__label {
+    color: var(--color-muted);
+}
+
+.metric__value {
+    font-size: 1.4rem;
+}
+
+/* ===== Заголовок секции ===== */
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-bottom: var(--padding);
+}
+
+/* ===== Карточки секторов: Grid и Flexbox ===== */
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min-width)), 1fr));
+    grid-auto-rows: minmax(160px, auto);
+    grid-auto-flow: dense;
+    gap: var(--gap);
+}
+
+.sector-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: var(--padding);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-card);
+}
+
+.sector-card--wide {
+    grid-column: span 2;
+}
+
+.sector-card--warning {
+    border-color: var(--color-warning);
+}
+
+.sector-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sector-card__name,
+.sector-card p {
+    margin-bottom: 0;
+}
+
+.sector-card__value {
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+/* ===== Статусы ===== */
+.status {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.status--ok {
+    color: var(--color-ok);
+}
+
+.status--warning {
+    color: var(--color-warning);
+}
+
+/* ===== Список целей: Flexbox внутри Grid ===== */
+.target-list {
+    display: grid;
+    gap: 8px;
+}
+
+.target-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--radius);
+    background: var(--color-card);
+}
+
+/* ===== Телеметрия: именованные линии и размер по содержимому ===== */
+.telemetry-bar {
+    display: grid;
+    grid-template-columns:
+        [label-start] minmax(min-content, max-content)
+        [value-start] minmax(0, 1fr)
+        [value-end];
+    gap: 8px 12px;
+    align-items: start;
+}
+
+.telemetry-bar span {
+    color: var(--color-muted);
+}
+
+.telemetry-bar strong {
+    overflow-wrap: anywhere;
+}
+
+/* ===== Журнал ===== */
+.event-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.event-list__item {
+    display: flex;
+    gap: 12px;
+}
+
+.event-list__item time {
+    color: var(--color-accent);
+}
+
+/* ===== Управление: Flexbox → Grid ===== */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.controls__button {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-card);
+    cursor: pointer;
+}
+
+.controls__button--accent {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.controls__button:hover,
+.controls__button:focus-visible {
+    border-color: var(--color-accent);
+}
+
+/* ===== Адаптация каркаса ===== */
+@media (max-width: 900px) {
+    .dash {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: repeat(7, auto);
+        grid-template-areas:
+            "header       header"
+            "sidebar      sidebar"
+            "overview     overview"
+            "content      content"
+            "interference telemetry"
+            "targets      controls"
+            "log          log"
+            "footer       footer";
+    }
+
+    .dash-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 560px) {
+    .dash {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(11, auto);
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "overview"
+            "content"
+            "interference"
+            "telemetry"
+            "targets"
+            "controls"
+            "log"
+            "footer";
+    }
+
+    .sector-card--wide {
+        grid-column: auto;
+    }
+}

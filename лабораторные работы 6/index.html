@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Панель оператора РЛС</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dash">
+        <header class="dash__header">
+            <div>
+                <h1 class="dash__title">Панель оператора РЛС</h1>
+                <p class="dash__description">Мониторинг воздушной обстановки</p>
+            </div>
+            <span class="status status--ok">Система активна</span>
+        </header>
+
+        <aside class="dash__sidebar">
+            <h2 class="dash__subtitle">Навигация</h2>
+            <nav class="dash-nav" aria-label="Разделы панели">
+                <a class="dash-nav__link" href="#overview">Обзор</a>
+                <a class="dash-nav__link" href="#sectors">Секторы</a>
+                <a class="dash-nav__link" href="#targets">Цели</a>
+                <a class="dash-nav__link" href="#interference">Помехи</a>
+                <a class="dash-nav__link" href="#log">Журнал</a>
+                <a class="dash-nav__link" href="#controls">Управление</a>
+            </nav>
+        </aside>
+
+        <section class="dash__overview panel" id="overview">
+            <h2 class="dash__subtitle">Общая обстановка</h2>
+            <div class="overview-grid">
+                <article class="metric">
+                    <span class="metric__label">Обнаружено целей</span>
+                    <strong class="metric__value">12</strong>
+                </article>
+                <article class="metric">
+                    <span class="metric__label">Активных секторов</span>
+                    <strong class="metric__value">4</strong>
+                </article>
+                <article class="metric">
+                    <span class="metric__label">Уровень помех</span>
+                    <strong class="metric__value">Средний</strong>
+                </article>
+                <article class="metric">
+                    <span class="metric__label">Дальность обзора</span>
+                    <strong class="metric__value">250 км</strong>
+                </article>
+            </div>
+        </section>
+
+        <main class="dash__content panel" id="sectors">
+            <div class="section-heading">
+                <div>
+                    <h2 class="dash__subtitle">Секторы обзора</h2>
+                    <p class="section-heading__text">
+                        Состояние зон радиолокационного наблюдения
+                    </p>
+                </div>
+                <span class="status status--ok">Обзор выполняется</span>
+            </div>
+
+            <div class="sector-grid">
+                <article class="sector-card sector-card--wide">
+                    <div class="sector-card__header">
+                        <h3 class="sector-card__name">Сектор А</h3>
+                        <span class="status status--ok">Норма</span>
+                    </div>
+                    <p>Азимут: 0°–90°</p>
+                    <p class="sector-card__value">Целей: 5</p>
+                    <p>Дальность: до 250 км</p>
+                </article>
+
+                <article class="sector-card">
+                    <div class="sector-card__header">
+                        <h3 class="sector-card__name">Сектор B</h3>
+                        <span class="status status--ok">Норма</span>
+                    </div>
+                    <p>Азимут: 90°–180°</p>
+                    <p class="sector-card__value">Целей: 3</p>
+                </article>
+
+                <article class="sector-card sector-card--warning">
+                    <div class="sector-card__header">
+                        <h3 class="sector-card__name">Сектор C</h3>
+                        <span class="status status--warning">Помехи</span>
+                    </div>
+                    <p>Азимут: 180°–270°</p>
+                    <p class="sector-card__value">Целей: 2</p>
+                </article>
+
+                <article class="sector-card">
+                    <div class="sector-card__header">
+                        <h3 class="sector-card__name">Сектор D</h3>
+                        <span class="status status--ok">Норма</span>
+                    </div>
+                    <p>Азимут: 270°–360°</p>
+                    <p class="sector-card__value">Целей: 2</p>
+                </article>
+            </div>
+        </main>
+
+        <section class="dash__targets panel" id="targets">
+            <h2 class="dash__subtitle">Обнаруженные цели</h2>
+            <div class="target-list">
+                <div class="target-list__row">
+                    <strong>Ц-01</strong>
+                    <span>Азимут: 42°</span>
+                    <span>85 км</span>
+                </div>
+                <div class="target-list__row">
+                    <strong>Ц-02</strong>
+                    <span>Азимут: 156°</span>
+                    <span>132 км</span>
+                </div>
+                <div class="target-list__row">
+                    <strong>Ц-03</strong>
+                    <span>Азимут: 218°</span>
+                    <span>64 км</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="dash__interference panel" id="interference">
+            <h2 class="dash__subtitle">Помехи</h2>
+            <div class="telemetry-bar">
+                <span>Сектор</span><strong>C</strong>
+                <span>Уровень</span><strong>Средний</strong>
+                <span>Тип</span><strong>Шумовая</strong>
+                <span>Состояние</span><strong>Подавление включено</strong>
+            </div>
+        </section>
+
+        <section class="dash__telemetry panel" id="telemetry">
+            <h2 class="dash__subtitle">Телеметрия РЛС</h2>
+            <div class="telemetry-bar">
+                <span>Скорость вращения</span><strong>6 об/мин</strong>
+                <span>Температура</span><strong>+42 °C</strong>
+                <span>Питание</span><strong>Норма</strong>
+                <span>Последнее обновление</span><strong>10:45:32</strong>
+            </div>
+        </section>
+
+        <section class="dash__log panel" id="log">
+            <h2 class="dash__subtitle">Журнал событий</h2>
+            <ul class="event-list">
+                <li class="event-list__item">
+                    <time>10:45</time>
+                    <span>Обнаружена цель Ц-03 в секторе C.</span>
+                </li>
+                <li class="event-list__item">
+                    <time>10:43</time>
+                    <span>В секторе C зарегистрированы помехи.</span>
+                </li>
+                <li class="event-list__item">
+                    <time>10:40</time>
+                    <span>Проверка оборудования завершена.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="dash__controls panel" id="controls">
+            <h2 class="dash__subtitle">Панель управления</h2>
+            <p>Элементы управления приведены для демонстрации интерфейса.</p>
+            <div class="controls">
+                <button class="controls__button" type="button">Начать обзор</button>
+                <button class="controls__button" type="button">Остановить обзор</button>
+                <button class="controls__button controls__button--accent" type="button">
+                    Подавить помехи
+                </button>
+            </div>
+        </section>
+
+        <footer class="dash__footer">
+            Учебный макет · Лабораторная работа № 6 · Вариант 14
+        </footer>
+    </div>
+</body>
+</html>
